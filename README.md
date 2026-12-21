@@ -21,7 +21,7 @@ npm run dev
 ## Structure
 
 ```
-app/                 routes: /, /about, /writing, /writing/[slug], /work-with-me
+app/                 routes: /, /about, /writing, /writing/[slug]
   sitemap.ts         sitemap.xml (includes the profile image for Google Images)
   robots.ts          robots.txt
   opengraph-image.tsx  branded 1200x630 preview, also used for Twitter

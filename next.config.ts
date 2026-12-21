@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   // Short link for sharing the PACERS post.
   async redirects() {
-    return [{ source: "/pacers", destination: "/writing/pacers", permanent: true }];
+    return [
+      { source: "/pacers", destination: "/writing/pacers", permanent: true },
+      // The freelance page was removed; send old links to About.
+      { source: "/work-with-me", destination: "/about", permanent: true },
+    ];
   },
 };
 

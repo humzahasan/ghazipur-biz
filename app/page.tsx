@@ -21,7 +21,6 @@ export default async function Home() {
       <section className="hero container" aria-labelledby="hero-title">
         <div className="hero-grid">
           <div>
-            <p className="status reveal">Open to freelance and consulting work</p>
             <h1 id="hero-title" className="reveal">
               Hi, I&apos;m {site.name}.
             </h1>
@@ -29,9 +28,9 @@ export default async function Home() {
               <strong>{site.positioning}</strong> {site.jobTitle} at {site.employer.name}, based in {site.location}.
             </p>
             <div className="hero-actions reveal reveal-3">
-              <Link href="/work-with-me" className="btn btn-primary">
+              <a href={`mailto:${site.email}`} className="btn btn-primary">
                 Get in touch
-              </Link>
+              </a>
               <a href={site.resumeUrl} className="btn" target="_blank" rel="noopener">
                 Resume
               </a>
@@ -145,21 +144,6 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section className="section container" aria-labelledby="cta-title">
-        <div className="cta">
-          <p className="eyebrow">Work with me</p>
-          <h2 id="cta-title">Need a frontend that scales?</h2>
-          <p>I help teams untangle big React apps, set up micro-frontends, and ship faster. Freelance or consulting.</p>
-          <div className="hero-actions">
-            <Link href="/work-with-me" className="btn btn-primary">
-              Let&apos;s talk
-            </Link>
-            <Link href="/about" className="btn">
-              More about me
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { site, timeline } from "@/content/site";
 import { personSchema } from "@/lib/schema";
@@ -48,9 +47,6 @@ export default function AboutPage() {
             Outside work I build side projects like <a href="https://querystack.in/">QueryStack</a>,{" "}
             <a href="https://readmegenie.netlify.app/">ReadmeGenie</a> and <a href="https://sunarstudio.netlify.app/">Sunar Studio</a>, write on <a href={site.socials.devto}>Dev.to</a> and <a href={site.socials.medium}>Medium</a>,
             and explain how apps like Swiggy and Blinkit work under the hood. I live in {site.location}.
-          </p>
-          <p>
-            Want to work together? <Link href="/work-with-me">Here&apos;s how</Link>.
           </p>
         </div>
 
