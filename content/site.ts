@@ -19,8 +19,7 @@ export const site = {
     github: "https://github.com/humzahasan",
     devto: "https://dev.to/thehumzahasan",
     medium: "https://medium.com/@humzahasan",
-    // TODO: add your Instagram URL. Empty values are left out of the page and the schema.
-    instagram: "",
+    instagram: "https://www.instagram.com/humza.dev/",
   },
 };
 
