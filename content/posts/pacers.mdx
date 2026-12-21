@@ -1,0 +1,106 @@
+import { PacersExplorer } from "@/components/pacers/PacersExplorer";
+import { AgentPicker } from "@/components/pacers/AgentPicker";
+import { PromptKit } from "@/components/pacers/PromptKit";
+
+export const metadata = {
+  title: "PACERS: a RADIO-style framework for building features with AI",
+  description: "PACERS is a six-step AI coding workflow for Copilot and Claude: Prime, Architect, Check, Execute, Review, Ship. Interactive walkthrough, a React and Redux Saga example, and copy-ready prompts.",
+  date: "2026-12-21",
+};
+
+Most of my day-job code is now written by an AI assistant. I pick the files, attach them, and dictate the change. That part works.
+
+What didn't work was the next idea everyone kept posting: spin up a PM agent, a designer agent, a frontend agent and a backend agent, and let them talk to each other.
+
+## The problem with a "team" of agents
+
+Every handoff between agents loses context. The team behind Devin makes exactly this case in [Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents): decisions get scattered, and no agent sees the whole picture.
+
+So I stopped splitting work by job title and started splitting it by *kind* of work. Thinking, doing, checking. That gives three AI roles, a **planner**, a **builder** and a **reviewer**, with me sitting between them. I call the loop PACERS.
+
+## Where the name comes from
+
+If you've prepped for a frontend system design interview, you've met [RADIO](https://www.greatfrontend.com/front-end-system-design-playbook/framework). Yangshun Tay at GreatFrontEnd came up with it after fumbling his own first system design round: **R**equirements, **A**rchitecture, **D**ata model, **I**nterface, **O**ptimizations. It works because it's five letters you can't forget, and it stops you from jumping straight to the fun part.
+
+Building with AI has the same failure mode. You open the chat, type "build the dashboard", and you're editing 400 lines before anyone agreed on the state shape. I wanted that same kind of mnemonic for this, so I kept the idea and swapped the steps.
+
+<div className="pacers-origin" aria-label="RADIO compared with PACERS">
+  <div>
+    <p className="pacers-origin-label">RADIO · designing a system</p>
+    <ol>
+      <li><b>R</b>equirements</li>
+      <li><b>A</b>rchitecture</li>
+      <li><b>D</b>ata model</li>
+      <li><b>I</b>nterface</li>
+      <li><b>O</b>ptimizations</li>
+    </ol>
+    <p className="pacers-origin-note">You, at a whiteboard, in front of an interviewer.</p>
+  </div>
+  <div className="pacers-origin-arrow" aria-hidden="true">→</div>
+  <div className="pacers-origin-new">
+    <p className="pacers-origin-label">PACERS · building with AI</p>
+    <ol>
+      <li><b>P</b>rime</li>
+      <li><b>A</b>rchitect</li>
+      <li><b>C</b>heck</li>
+      <li><b>E</b>xecute</li>
+      <li><b>R</b>eview</li>
+      <li><b>S</b>hip</li>
+    </ol>
+    <p className="pacers-origin-note">You and an AI, handing work back and forth.</p>
+  </div>
+</div>
+
+Same spirit: a fixed order, and the thinking happens before the doing. The difference is who does each step. In RADIO it's all you. In PACERS, half the steps go to the AI, and the other half are where you stay in charge.
+
+<div className="pacers-hero" aria-hidden="true">
+  <span className="you">P</span>
+  <span>A</span>
+  <span className="you">C</span>
+  <span>E</span>
+  <span>R</span>
+  <span className="you">S</span>
+</div>
+<p className="pacers-legend"><span><i />You</span><span><i className="ai" />AI assistant</span></p>
+
+**P**rime, **A**rchitect, **C**heck, **E**xecute, **R**eview, **S**hip. Click through it below, or hit *Walk me through*. Flip to the dashboard example to see every step applied to a real feature: filters on top, a sortable table below, Redux Saga underneath.
+
+<PacersExplorer />
+
+## Why this is a workflow, not an agent
+
+Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) draws a useful line. In a *workflow*, the steps are decided up front. In an *agent*, the model decides its own steps as it goes. Their advice: start with the simplest setup that works, and add autonomy only when you need it.
+
+PACERS is a workflow on purpose. The AI has freedom inside a step, like how it writes a slice. It never decides what comes next. That's my job, and the two handbacks to me (Check and Ship) are where I stop a bad idea before it costs anything.
+
+> Fixing a plan takes a minute. Fixing 400 lines of generated code takes an hour. That's the whole case for the Check step.
+
+## Do I need more agents?
+
+Start with three. Add a fourth only when a specific pain shows up. Pick the one you're feeling:
+
+<AgentPicker />
+
+The rule I use: every extra agent is another handoff, and every handoff loses context. If an agent doesn't save more time than it takes to brief, drop it.
+
+## Set it up once
+
+Save the roles in the repo so nobody retypes them. In Copilot, team rules go in `.github/copilot-instructions.md` and each role becomes a prompt file: `plan.prompt.md`, `build.prompt.md` and `review.prompt.md` under `.github/prompts/`. With Claude Code, the same text goes in `CLAUDE.md` and in subagents under `.claude/agents/`. Tool setups change fast, so check your version's docs for exact locations.
+
+## Rolling it out to a team
+
+Don't pitch it. Pick a small real ticket and run PACERS on it in a team demo. Show the plan, then show the reviewer catching a bug the builder missed. That moment sells it better than any slide. Then share the prompt files so everyone starts from the same place.
+
+## Your prompt kit
+
+Type in what you're building. The three prompts fill themselves in. Copy one, or copy all three into your repo's prompt files.
+
+<PromptKit />
+
+## Further reading
+
+- [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic. Workflows vs agents, and the five common workflow patterns.
+- [Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents), Cognition. Why context gets lost between collaborating agents.
+- [My LLM coding workflow going into 2026](https://addyosmani.com/blog/ai-coding-workflow/), Addy Osmani. Spec first, small chunks, always review.
+
+PACERS is my name for the loop. The ideas behind it come from the reading above and a year of shipping this way at work.
