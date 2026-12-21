@@ -36,7 +36,7 @@ export const stats = [
 // TODO: add real numbers to each result (load time, release frequency, users, team count).
 export const caseStudies = [
   {
-    org: "Verizon, via Publicis Sapient",
+    org: "A major US telecom, via Publicis Sapient",
     title: "Micro-frontends at enterprise scale",
     problem:
       "Lots of teams shipping into one big web app. Every release was tied to everyone else's.",
@@ -53,7 +53,7 @@ export const caseStudies = [
     tags: ["React", "Redux Toolkit", "Startup"],
   },
   {
-    org: "Citibank APAC, via TCS",
+    org: "A global US bank, via TCS",
     title: "Enterprise banking platform",
     problem: "Banking flows that had to be fast, accessible and correct across several markets.",
     did: "Built customer-facing features in React with Redux Saga for the complex async flows.",
@@ -61,8 +61,8 @@ export const caseStudies = [
     tags: ["React", "Redux Saga", "Banking"],
   },
   {
-    org: "Luminor Bank, via TCS",
-    title: "Retail banking for the Baltics",
+    org: "A Nordic bank, via TCS",
+    title: "Retail banking in the Nordic region",
     problem: "A large banking frontend that needed new features without slowing down releases.",
     did: "Delivered features and helped keep a large Redux codebase maintainable.",
     result: "Steady feature releases on a codebase many teams depended on.",
@@ -119,7 +119,7 @@ export const timeline = [
     period: "2023 to now",
     role: "Senior Experience Engineer",
     org: "Publicis Sapient",
-    note: "Micro-frontends at scale for Verizon.",
+    note: "Micro-frontends at scale for a major US telecom.",
   },
   {
     period: "2022 to 2023",
@@ -131,7 +131,7 @@ export const timeline = [
     period: "2018 to 2022",
     role: "Frontend engineer",
     org: "Tata Consultancy Services",
-    note: "Enterprise banking platforms for Citibank APAC and Luminor Bank.",
+    note: "Enterprise banking platforms for a global US bank and a Nordic bank.",
   },
   {
     period: "Before that",
