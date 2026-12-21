@@ -7,7 +7,7 @@ import { personSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.name}: frontend engineer from India, 7+ years from TCS to a Sequoia-backed startup to Publicis Sapient.`,
+  description: `About ${site.name}: frontend engineer from India, 8+ years from TCS to a Sequoia-backed startup to Publicis Sapient.`,
   alternates: { canonical: "/about" },
 };
 

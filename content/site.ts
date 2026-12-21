@@ -8,7 +8,7 @@ export const site = {
   location: "Noida, India",
   positioning: "Frontend engineer building micro-frontends at scale.",
   description:
-    "Humza Hasan is a frontend engineer in Noida, India with 7+ years of React and TypeScript experience, building micro-frontends at scale at Publicis Sapient.",
+    "Humza Hasan is a frontend engineer in Noida, India with 8+ years of React and TypeScript experience, building micro-frontends at scale at Publicis Sapient.",
   email: "humzahasan2101@gmail.com",
   // TODO: point this at /humza-hasan-resume.pdf once the PDF is in /public.
   resumeUrl: "https://www.linkedin.com/in/humza-hasan/",
@@ -27,7 +27,7 @@ export const site = {
 export const sameAs = Object.values(site.socials).filter(Boolean);
 
 export const stats = [
-  { value: "7+", label: "years shipping frontend" },
+  { value: "8+", label: "years shipping frontend" },
   { value: "3", label: "companies, from startup to enterprise" },
   { value: "React + TS", label: "daily stack" },
   { value: "MFE", label: "micro-frontends with Module Federation" },
