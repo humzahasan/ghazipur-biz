@@ -96,10 +96,10 @@ export const sideProjects = [
     category: "FinanceApplication",
   },
   {
-    name: "Sunar Studio",
+    name: "Jewellery catalogue generator",
     description:
       "Upload a jewellery CAD file and get catalogue images in yellow, rose and white gold, plus 22K, 18K and 14K gold weight, in about two minutes.",
-    url: "https://sunarstudio.netlify.app/",
+    url: "",
     source: "",
     category: "BusinessApplication",
   },
