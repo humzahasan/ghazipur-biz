@@ -108,7 +108,7 @@ export default async function Home() {
               <p>{project.description}</p>
               {project.url && (
                 <a className="card-link" href={project.url} target="_blank" rel="noopener">
-                  Visit {project.name} ↗
+                  {project.cta ?? `Visit ${project.name}`} ↗
                 </a>
               )}
               {project.source && (

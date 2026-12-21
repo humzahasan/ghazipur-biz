@@ -83,6 +83,7 @@ export const sideProjects = [
     description:
       "A cozy cooking game where customers order apps. Pick servers, databases, CDNs and Kubernetes, ring the bell, and try not to crash the site.",
     url: "https://cloudkitchen.humzahasan.in/",
+    cta: "Play now",
     source: "",
     category: "GameApplication",
   },
