@@ -48,7 +48,7 @@ export default async function PostPage({ params }: Props) {
           datePublished: meta.date,
           url,
           mainEntityOfPage: meta.canonical ?? url,
-          image: `${site.url}/opengraph-image`,
+          image: `${url}/opengraph-image`,
           author: { "@type": "Person", "@id": personId, name: site.name, url: site.url },
           publisher: { "@type": "Person", "@id": personId, name: site.name },
         }}
