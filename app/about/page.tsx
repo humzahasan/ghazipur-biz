@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { site, timeline } from "@/content/site";
-import { personId } from "@/lib/schema";
+import { personSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "About",
@@ -19,7 +19,8 @@ export default function AboutPage() {
           "@context": "https://schema.org",
           "@type": "ProfilePage",
           url: `${site.url}/about`,
-          mainEntity: { "@id": personId },
+          // Google needs the Person itself here, not just a reference to the one on the home page.
+          mainEntity: (({ "@context": _, ...person }) => person)(personSchema),
         }}
       />
       <section className="container page-head">
@@ -44,7 +45,8 @@ export default function AboutPage() {
             Module Federation, and helping lots of teams ship into one product without stepping on each other.
           </p>
           <p>
-            Outside work I build side projects like Sonar Studio, write on <a href={site.socials.devto}>Dev.to</a>,
+            Outside work I build side projects like <a href="https://querystack.in/">QueryStack</a>,{" "}
+            <a href="https://readmegenie.netlify.app/">ReadmeGenie</a> and <a href="https://sunarstudio.netlify.app/">Sunar Studio</a>, write on <a href={site.socials.devto}>Dev.to</a> and <a href={site.socials.medium}>Medium</a>,
             and explain how apps like Swiggy and Blinkit work under the hood. I live in {site.location}.
           </p>
           <p>
