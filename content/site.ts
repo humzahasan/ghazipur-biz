@@ -2,8 +2,7 @@
 
 export const site = {
   name: "Humza Hasan",
-  // TODO: replace with the real domain once bought.
-  url: "https://humzahasan.dev",
+  url: "https://humzahasan.in",
   jobTitle: "Senior Experience Engineer",
   employer: { name: "Publicis Sapient", url: "https://www.publicissapient.com" },
   location: "Noida, India",
