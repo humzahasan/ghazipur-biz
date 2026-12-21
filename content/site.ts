@@ -8,10 +8,8 @@ export const site = {
   location: "Noida, India",
   positioning: "Frontend engineer building micro-frontends at scale.",
   description:
-    "Humza Hasan is a frontend engineer in Noida, India with 8+ years of React and TypeScript experience, building micro-frontends at scale at Publicis Sapient.",
+    "Humza Hasan is a frontend engineer in Noida, India with 8+ years building UIs, the last 4+ in React and TypeScript, now building micro-frontends at scale at Publicis Sapient.",
   email: "humzahasan2101@gmail.com",
-  // TODO: point this at /humza-hasan-resume.pdf once the PDF is in /public.
-  resumeUrl: "https://www.linkedin.com/in/humza-hasan/",
   // TODO: replace public/humza-hasan.jpg with a real photo (square, at least 800px).
   image: { src: "/humza-hasan.jpg", width: 800, height: 800 },
   socials: {
@@ -39,33 +37,33 @@ export const caseStudies = [
     title: "Micro-frontends at enterprise scale",
     problem:
       "Lots of teams shipping into one big web app. Every release was tied to everyone else's.",
-    did: "Built and maintain micro-frontends on Webpack Module Federation, with shared dependencies and per-app CI/CD pipelines.",
+    did: "Build and maintain React micro-frontends on Webpack Module Federation, with Redux and Redux Saga for state and async flows, shared dependencies and per-app CI/CD pipelines.",
     result: "Teams deploy on their own schedule without breaking each other.",
-    tags: ["React", "TypeScript", "Module Federation", "CI/CD"],
+    tags: ["React", "TypeScript", "Redux Saga", "Module Federation", "Micro-frontends"],
   },
   {
     org: "Seekho.ai",
     title: "Founding frontend at a Sequoia-backed startup",
-    problem: "A brand new product with no frontend, no design system and a tight runway.",
-    did: "Joined the founding team and built the web app from scratch: architecture, state management and the release process.",
-    result: "Took the product from zero to a live app real learners used every day.",
-    tags: ["React", "Redux Toolkit", "Startup"],
+    problem: "A brand refresh, and high-traffic lead pages stuck on server-rendered Handlebars and Thymeleaf templates.",
+    did: "Led the frontend revamp with a new design system, built core modules (courses, video player, quizzes, leaderboard) in React, and moved the lead pages to a hybrid SSR and CSR setup.",
+    result: "Better SEO and faster first loads on the pages that brought in leads, and one consistent UI across the product.",
+    tags: ["React", "Handlebars", "Thymeleaf", "Startup"],
   },
   {
     org: "A global US bank, via TCS",
     title: "Enterprise banking platform",
-    problem: "Banking flows that had to be fast, accessible and correct across several markets.",
-    did: "Built customer-facing features in React with Redux Saga for the complex async flows.",
-    result: "Shipped features to customers across the APAC region.",
-    tags: ["React", "Redux Saga", "Banking"],
+    problem: "Internal banking portals across several APAC markets that needed consistent, reusable UI.",
+    did: "Built reusable Angular components for the bank's enterprise component library, including a drag-and-drop dashboard widget for relationship manager portals.",
+    result: "Cut manual dashboard setup effort by 30 to 40%, for hundreds of internal users.",
+    tags: ["Angular", "TypeScript", "JavaScript", "Banking"],
   },
   {
     org: "A Nordic bank, via TCS",
     title: "Retail banking in the Nordic region",
-    problem: "A large banking frontend that needed new features without slowing down releases.",
-    did: "Delivered features and helped keep a large Redux codebase maintainable.",
-    result: "Steady feature releases on a codebase many teams depended on.",
-    tags: ["React", "Redux", "Banking"],
+    problem: "Compliance-heavy banking workflows that needed new modules without slowing down releases.",
+    did: "Delivered account management, SWIFT payment and statement modules as part of the core development team.",
+    result: "Steady releases of regulated banking features on a codebase many teams depended on.",
+    tags: ["JavaScript", "Bootstrap", "Pebble", "Progress OpenEdge"],
   },
 ];
 
@@ -99,7 +97,7 @@ export const sideProjects = [
     name: "On-Device Finance Assistant",
     description:
       "A private finance chat that runs a small language model on WebGPU. Your transactions never leave the browser.",
-    url: "",
+    url: "https://ondevicellm.netlify.app/",
     source: "https://github.com/humzahasan/ondevicellm",
     category: "FinanceApplication",
   },
@@ -121,7 +119,6 @@ export const sideProjects = [
   },
 ];
 
-// TODO: confirm the start year at Publicis Sapient.
 export const timeline = [
   {
     period: "2023 to now",
@@ -131,13 +128,13 @@ export const timeline = [
   },
   {
     period: "2022 to 2023",
-    role: "Founding team, frontend",
+    role: "Founding Frontend Engineer",
     org: "Seekho.ai",
-    note: "Sequoia-backed. Built the web app from day one.",
+    note: "Sequoia-backed. Led the frontend revamp and moved the product to React.",
   },
   {
     period: "2018 to 2022",
-    role: "Frontend engineer",
+    role: "System Engineer, UI",
     org: "Tata Consultancy Services",
     note: "Enterprise banking platforms for a global US bank and a Nordic bank.",
   },

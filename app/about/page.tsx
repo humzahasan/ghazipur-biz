@@ -31,17 +31,19 @@ export default function AboutPage() {
       <section className="container about-grid">
         <div className="prose">
           <p>
-            I started out at TCS in 2018, working on banking platforms for a global US bank and a Nordic bank. Big
-            codebases, strict reviews, real money moving through every click. It taught me to care about the boring
+            I started out at TCS in 2018, working on banking platforms for a global US bank and a Nordic bank: Angular and
+            TypeScript for one, JavaScript, Bootstrap and server-side templates for the other. Big codebases, strict reviews, real money moving through every click. It taught me to care about the boring
             stuff: tests, types, and code someone else can read at 2am.
           </p>
           <p>
-            In 2022 I joined the founding team at Seekho.ai, a Sequoia-backed startup. No design system, no legacy,
-            no safety net. I built the web app from scratch and learned to ship fast without making a mess.
+            In 2022 I joined the founding team at Seekho.ai, a Sequoia-backed startup. I led the frontend revamp after a brand
+            refresh: a new design system, core product modules in React, and moving our Handlebars and Thymeleaf lead
+            pages to a hybrid SSR and CSR setup. That&apos;s where React became my main tool, and where I learned to ship
+            fast without making a mess.
           </p>
           <p>
-            Now I&apos;m a {site.jobTitle} at {site.employer.name}, working with a major US telecom. My days are micro-frontends,
-            Module Federation, and helping lots of teams ship into one product without stepping on each other.
+            Now I&apos;m a {site.jobTitle} at {site.employer.name}, working with a major US telecom. My days are React, Redux Saga,
+            micro-frontends, Module Federation, and helping lots of teams ship into one product without stepping on each other.
           </p>
           <p>
             Outside work I build side projects like <a href="https://querystack.in/">QueryStack</a>,{" "}

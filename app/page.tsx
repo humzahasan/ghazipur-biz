@@ -28,11 +28,8 @@ export default async function Home() {
               <strong>{site.positioning}</strong> {site.jobTitle} at {site.employer.name}, based in {site.location}.
             </p>
             <div className="hero-actions reveal reveal-3">
-              <a href={`mailto:${site.email}`} className="btn btn-primary">
+              <a href={site.socials.linkedin} className="btn btn-primary" target="_blank" rel="noopener">
                 Get in touch
-              </a>
-              <a href={site.resumeUrl} className="btn" target="_blank" rel="noopener">
-                Resume
               </a>
             </div>
           </div>

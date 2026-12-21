@@ -48,7 +48,6 @@ export function CommandPalette() {
         hint: "action",
         run: () => navigator.clipboard?.writeText(site.email),
       },
-      { id: "resume", label: "Resume", hint: "link", run: visit(site.resumeUrl) },
       { id: "linkedin", label: "LinkedIn", hint: "link", run: visit(site.socials.linkedin) },
       { id: "github", label: "GitHub", hint: "link", run: visit(site.socials.github) },
       { id: "devto", label: "Dev.to", hint: "link", run: visit(site.socials.devto) },

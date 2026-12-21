@@ -44,11 +44,8 @@ Every placeholder is marked `TODO` in `content/site.ts`.
 
 1. **Domain**: set `site.url`. It drives canonical URLs, the sitemap, Open Graph and schema.
 2. **Photo**: replace `public/humza-hasan.jpg` with a real square photo (800px or more). Keep the filename.
-3. **Resume**: drop a PDF in `public/` and point `site.resumeUrl` at it. It links to LinkedIn for now.
-4. **Instagram**: add the URL. It then shows in the footer, the side project card and `sameAs`.
-5. **Case study numbers**: add real results to `caseStudies` (load time, release frequency, users).
-6. The Publicis Sapient start year.
-7. The starter post in `content/posts/` is a draft. Rewrite it or replace it.
+3. **Case study numbers**: add real results to `caseStudies` (load time, release frequency, users).
+4. The starter post in `content/posts/` is a draft. Rewrite it or replace it.
 
 ## Writing a post
 

@@ -14,7 +14,7 @@ export const personSchema = {
   worksFor: { "@type": "Organization", name: site.employer.name, url: site.employer.url },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Maulana Abul Kalam Azad University of Technology" },
   address: { "@type": "PostalAddress", addressLocality: "Noida", addressCountry: "IN" },
-  knowsAbout: ["React", "TypeScript", "Micro-frontends", "Webpack Module Federation", "Redux", "CI/CD", "WebGPU", "On-device LLMs"],
+  knowsAbout: ["React", "TypeScript", "Micro-frontends", "Webpack Module Federation", "Redux", "Redux Saga", "Angular", "CI/CD", "WebGPU", "On-device LLMs"],
   sameAs,
 };
 
