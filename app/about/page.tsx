@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { site, timeline } from "@/content/site";
 import { personSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.name}: frontend engineer from India, 7+ years from TCS to a Sequoia-backed startup to Publicis Sapient.`,
+  description: `About ${site.name}: frontend engineer from India, 8+ years from TCS to a Sequoia-backed startup to Publicis Sapient.`,
   alternates: { canonical: "/about" },
 };
 
@@ -32,25 +31,25 @@ export default function AboutPage() {
       <section className="container about-grid">
         <div className="prose">
           <p>
-            I started out at TCS in 2018, working on banking platforms for Citibank APAC and Luminor Bank. Big
-            codebases, strict reviews, real money moving through every click. It taught me to care about the boring
+            I started out at TCS in 2018, working on banking platforms for a global US bank and a Nordic bank: Angular and
+            TypeScript for one, JavaScript, Bootstrap and server-side templates for the other. Big codebases, strict reviews, real money moving through every click. It taught me to care about the boring
             stuff: tests, types, and code someone else can read at 2am.
           </p>
           <p>
-            In 2022 I joined the founding team at Seekho.ai, a Sequoia-backed startup. No design system, no legacy,
-            no safety net. I built the web app from scratch and learned to ship fast without making a mess.
+            In 2022 I joined the founding team at Seekho.ai, a Sequoia-backed startup. I led the frontend revamp after a brand
+            refresh: a new design system, core product modules in React, and moving our Handlebars and Thymeleaf lead
+            pages to a hybrid SSR and CSR setup. That&apos;s where React became my main tool, and where I learned to ship
+            fast without making a mess.
           </p>
           <p>
-            Now I&apos;m a {site.jobTitle} at {site.employer.name}, working with Verizon. My days are micro-frontends,
-            Module Federation, and helping lots of teams ship into one product without stepping on each other.
+            Now I&apos;m a {site.jobTitle} at {site.employer.name}, working with a major US telecom. My days are React, Redux Saga,
+            micro-frontends, Module Federation, and helping lots of teams ship into one product without stepping on each other.
           </p>
           <p>
             Outside work I build side projects like <a href="https://querystack.in/">QueryStack</a>,{" "}
-            <a href="https://readmegenie.netlify.app/">ReadmeGenie</a> and <a href="https://sunarstudio.netlify.app/">Sunar Studio</a>, write on <a href={site.socials.devto}>Dev.to</a> and <a href={site.socials.medium}>Medium</a>,
+            <a href="https://cloudkitchen.humzahasan.in/">Cloud Kitchen</a>,{" "}
+            <a href="https://readmegenie.netlify.app/">ReadmeGenie</a> and a jewellery catalogue generator, write on <a href={site.socials.devto}>Dev.to</a> and <a href={site.socials.medium}>Medium</a>,
             and explain how apps like Swiggy and Blinkit work under the hood. I live in {site.location}.
-          </p>
-          <p>
-            Want to work together? <Link href="/work-with-me">Here&apos;s how</Link>.
           </p>
         </div>
 

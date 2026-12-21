@@ -41,7 +41,6 @@ export function CommandPalette() {
     return [
       { id: "home", label: "Home", hint: "page", run: go("/") },
       ...nav.map((item) => ({ id: item.href, label: item.label, hint: "page", run: go(item.href) })),
-      { id: "hire", label: "Work with me", hint: "page", run: go("/work-with-me") },
       { id: "theme", label: "Toggle theme", hint: "action", run: toggleTheme },
       {
         id: "email",
@@ -49,7 +48,6 @@ export function CommandPalette() {
         hint: "action",
         run: () => navigator.clipboard?.writeText(site.email),
       },
-      { id: "resume", label: "Resume", hint: "link", run: visit(site.resumeUrl) },
       { id: "linkedin", label: "LinkedIn", hint: "link", run: visit(site.socials.linkedin) },
       { id: "github", label: "GitHub", hint: "link", run: visit(site.socials.github) },
       { id: "devto", label: "Dev.to", hint: "link", run: visit(site.socials.devto) },
