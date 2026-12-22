@@ -460,6 +460,9 @@
   .pacers-kit-fields {
     grid-template-columns: 2fr 1fr 1fr;
   }
+  .pacers-kit-fields label.wide:nth-of-type(4) {
+    grid-column: 1 / 3;
+  }
 }
 
 .pacers-kit-fields label span {
@@ -491,7 +494,7 @@
 
 .pacers-kit-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-2);
   margin-block: var(--space-4) var(--space-3);
 }
@@ -681,5 +684,54 @@
 @media (prefers-reduced-motion: reduce) {
   .pacers-origin li {
     animation: none !important;
+  }
+}
+
+/* Prime, revisited: task table */
+
+.pacers-table {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pacers-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.pacers-table th,
+.pacers-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.pacers-table thead th {
+  border-top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pacers-table tbody th {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pacers-table td:last-child {
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .pacers-table table {
+    min-width: 520px;
   }
 }
