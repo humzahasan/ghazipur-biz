@@ -1,3 +1,4 @@
+import { PacersFlow } from "@/components/pacers/PacersFlow";
 import { PacersExplorer } from "@/components/pacers/PacersExplorer";
 import { AgentPicker } from "@/components/pacers/AgentPicker";
 import { PromptKit } from "@/components/pacers/PromptKit";
@@ -7,6 +8,10 @@ export const metadata = {
   description: "PACERS is a six-step AI coding workflow for Copilot and Claude: Prime, Architect, Check, Execute, Review, Ship. Interactive walkthrough, a React and Redux Saga example, and copy-ready prompts.",
   date: "2026-12-21",
 };
+
+<p className="pacers-lede"><strong>PACERS</strong> is a six-step loop for building with AI: you <strong>Prime</strong> the goal, the AI <strong>Architects</strong> a plan, you <strong>Check</strong> it, the AI <strong>Executes</strong> and <strong>Reviews</strong> it, and you <strong>Ship</strong>.</p>
+
+<PacersFlow />
 
 Most of my day-job code is now written by an AI assistant. I pick the files, attach them, and dictate the change. That part works.
 
@@ -53,21 +58,15 @@ Building with AI has the same failure mode. You open the chat, type "build the d
 
 Same spirit: a fixed order, and the thinking happens before the doing. The difference is who does each step. In RADIO it's all you. In PACERS, half the steps go to the AI, and the other half are where you stay in charge.
 
-<div className="pacers-hero" aria-hidden="true">
-  <span className="you">P</span>
-  <span>A</span>
-  <span className="you">C</span>
-  <span>E</span>
-  <span>R</span>
-  <span className="you">S</span>
-</div>
-<p className="pacers-legend"><span><i />You</span><span><i className="ai" />AI assistant</span></p>
+## The six steps, up close
 
-**P**rime, **A**rchitect, **C**heck, **E**xecute, **R**eview, **S**hip. Click through it below, or hit *Walk me through*. Flip to the dashboard example to see every step applied to a real feature: filters on top, a sortable table below, Redux Saga underneath.
+Click a step, or hit *Walk me through*. Flip to the dashboard example to see every step applied to a real feature: filters on top, a sortable table below, Redux Saga underneath. You can also click any step in the live flow at the top to jump here.
 
 <PacersExplorer />
 
-## Prime, revisited
+<details className="pacers-accordion">
+<summary>Prime, revisited <span className="pacers-accordion-credit">(shout-out to <a href="https://www.linkedin.com/in/jainysh" target="_blank" rel="noopener noreferrer">Yash</a>)</span><span className="pacers-accordion-hint">why Prime changed</span></summary>
+<div className="pacers-accordion-body">
 
 After I shared the first version of this post, [Yash Jain](https://www.linkedin.com/in/jainysh) pushed back on Prime. His point: with tools like Claude Code, Codex or opencode, the model gathers its own context. Watch someone debug with one of them. They paste a stack trace or a screenshot and the tool takes it from there. Nobody hand-picks files anymore.
 
@@ -124,7 +123,8 @@ Yash's debugging example is the first row. That's why it needs so little. A feat
 
 A quick test: if the planner's open-questions list comes back long, your prime was too thin. If it's empty on a fuzzy ticket, the planner is guessing, which is worse.
 
-Shout-out to [Yash](https://www.linkedin.com/in/jainysh) for the pushback. This section is better because he didn't just nod along.
+</div>
+</details>
 
 ## Why this is a workflow, not an agent
 
