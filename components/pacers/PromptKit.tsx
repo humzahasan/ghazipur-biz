@@ -4,9 +4,10 @@ import "./pacers.css";
 
 import { useMemo, useState } from "react";
 
-type Role = "plan" | "build" | "review";
+type Role = "prime" | "plan" | "build" | "review";
 
 const roles: { id: Role; label: string; step: string }[] = [
+  { id: "prime", label: "Primer", step: "P · Prime" },
   { id: "plan", label: "Planner", step: "A · Architect" },
   { id: "build", label: "Builder", step: "E · Execute" },
   { id: "review", label: "Reviewer", step: "R · Review" },
@@ -20,19 +21,37 @@ export function PromptKit() {
   const [feature, setFeature] = useState("");
   const [pattern, setPattern] = useState("");
   const [stack, setStack] = useState("React, TypeScript, Redux Saga");
-  const [role, setRole] = useState<Role>("plan");
+  const [done, setDone] = useState("");
+  const [avoid, setAvoid] = useState("");
+  const [role, setRole] = useState<Role>("prime");
   const [copied, setCopied] = useState<string | null>(null);
 
   const prompts = useMemo(() => {
     const f = fill(feature, "<describe the feature>");
     const p = fill(pattern, "<a similar page that already works>");
     const s = fill(stack, "<your stack>");
+    const d = fill(done, "<how we'll know it's done>");
+    const a = fill(avoid, "<what must not change>");
     return {
+      prime: [
+        "I'm working on a " + s + " codebase.",
+        "",
+        "Task: " + f,
+        "Done when: " + d,
+        "Must not change: " + a,
+        "Follow the patterns in: " + p,
+        "",
+        "Before planning, ask me up to five questions about anything",
+        "this brief doesn't answer. Find the relevant files yourself.",
+        "Don't write a plan or any code yet.",
+      ].join("\n"),
       plan: [
         "You are the planner on a " + s + " codebase.",
         "Read the attached files and the ticket.",
         "",
         "Feature: " + f,
+        "Done when: " + d,
+        "Must not change: " + a,
         "",
         "Plan this feature. Do NOT write or edit any code.",
         "Give me:",
@@ -65,6 +84,9 @@ export function PromptKit() {
         "",
         "Feature: " + f,
         "",
+        "Done when: " + d,
+        "Must not change: " + a,
+        "",
         "Review the attached diff against the ticket and our team rules.",
         "List, ranked by severity:",
         "- bugs",
@@ -75,7 +97,7 @@ export function PromptKit() {
         "Do not rewrite the code. Point to file and line.",
       ].join("\n"),
     } satisfies Record<Role, string>;
-  }, [feature, pattern, stack]);
+  }, [feature, pattern, stack, done, avoid]);
 
   async function copy(id: string, text: string) {
     try {
@@ -114,6 +136,24 @@ export function PromptKit() {
           <span>Stack</span>
           <input type="text" value={stack} onChange={(e) => setStack(e.target.value)} />
         </label>
+        <label className="wide">
+          <span>Done when</span>
+          <input
+            type="text"
+            value={done}
+            placeholder="Filters and search hit the API; empty and error states show"
+            onChange={(e) => setDone(e.target.value)}
+          />
+        </label>
+        <label className="wide">
+          <span>Must not change</span>
+          <input
+            type="text"
+            value={avoid}
+            placeholder="The shared Table component"
+            onChange={(e) => setAvoid(e.target.value)}
+          />
+        </label>
       </div>
 
       <div className="pacers-kit-tabs" role="tablist" aria-label="Prompt">
@@ -137,7 +177,7 @@ export function PromptKit() {
       <div className="pacers-kit-foot">
         <p>Run the reviewer in a new chat, so it hasn't seen the plan.</p>
         <button type="button" className="btn btn-primary" onClick={() => copy("all", all)}>
-          {copied === "all" ? "Copied all three" : "Copy all three"}
+          {copied === "all" ? "Copied all four" : "Copy all four"}
         </button>
       </div>
     </section>
