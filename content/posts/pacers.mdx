@@ -67,6 +67,65 @@ Same spirit: a fixed order, and the thinking happens before the doing. The diffe
 
 <PacersExplorer />
 
+## Prime, revisited
+
+After I shared the first version of this post, [Yash Jain](https://www.linkedin.com/in/jainysh) pushed back on Prime. His point: with tools like Claude Code, Codex or opencode, the model gathers its own context. Watch someone debug with one of them. They paste a stack trace or a screenshot and the tool takes it from there. Nobody hand-picks files anymore.
+
+He's right about the files. But that made me rethink what Prime is for. It was never really about attaching code. It's about handing over what the AI *can't* find on its own.
+
+**Standing prime vs task prime.** Team rules, folder structure, how you write sagas and tests: write those once in `CLAUDE.md`, `AGENTS.md` or `copilot-instructions.md`, and every task starts with them loaded. What's left per ticket is a few lines.
+
+**What those few lines need depends on the task.**
+
+<div className="pacers-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Task</th>
+        <th scope="col">What the AI needs from you</th>
+        <th scope="col">What it finds itself</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Bug</th>
+        <td>The evidence: error, screenshot, steps to reproduce</td>
+        <td>The code path</td>
+      </tr>
+      <tr>
+        <th scope="row">New feature</th>
+        <td>The intent: what done means, what's out of scope, a page to copy</td>
+        <td>The files to touch</td>
+      </tr>
+      <tr>
+        <th scope="row">Refactor</th>
+        <td>The constraints: behavior that must not change, tests that must stay green</td>
+        <td>Every call site</td>
+      </tr>
+      <tr>
+        <th scope="row">Unfamiliar area</th>
+        <td>A pointer or two on where to start</td>
+        <td>Everything else</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Yash's debugging example is the first row. That's why it needs so little. A feature like my dashboard is the second row, and that's where a thin prime hurts: the plan comes back looking sensible and solving the wrong problem.
+
+**Four questions make a task prime:**
+
+1. What's wrong, or what's wanted?
+2. How will we know it's done?
+3. What must not change?
+4. Where should it look first? Skip this on agentic tools. On Copilot, this is where you still attach files.
+
+**Or flip it around.** Start with: *"Before planning, ask me up to five questions about anything the ticket doesn't answer."* The AI interviews you, and the gaps show up before any plan exists.
+
+A quick test: if the planner's open-questions list comes back long, your prime was too thin. If it's empty on a fuzzy ticket, the planner is guessing, which is worse.
+
+Shout-out to [Yash](https://www.linkedin.com/in/jainysh) for the pushback. This section is better because he didn't just nod along.
+
 ## Why this is a workflow, not an agent
 
 Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) draws a useful line. In a *workflow*, the steps are decided up front. In an *agent*, the model decides its own steps as it goes. Their advice: start with the simplest setup that works, and add autonomy only when you need it.
@@ -85,7 +144,7 @@ The rule I use: every extra agent is another handoff, and every handoff loses co
 
 ## Set it up once
 
-Save the roles in the repo so nobody retypes them. In Copilot, team rules go in `.github/copilot-instructions.md` and each role becomes a prompt file: `plan.prompt.md`, `build.prompt.md` and `review.prompt.md` under `.github/prompts/`. With Claude Code, the same text goes in `CLAUDE.md` and in subagents under `.claude/agents/`. Tool setups change fast, so check your version's docs for exact locations.
+Save the roles in the repo so nobody retypes them. In Copilot, team rules go in `.github/copilot-instructions.md` and each role becomes a prompt file: `prime.prompt.md`, `plan.prompt.md`, `build.prompt.md` and `review.prompt.md` under `.github/prompts/`. With Claude Code, the same text goes in `CLAUDE.md` and in subagents under `.claude/agents/`. Tool setups change fast, so check your version's docs for exact locations.
 
 ## Rolling it out to a team
 
@@ -93,7 +152,7 @@ Don't pitch it. Pick a small real ticket and run PACERS on it in a team demo. Sh
 
 ## Your prompt kit
 
-Type in what you're building. The three prompts fill themselves in. Copy one, or copy all three into your repo's prompt files.
+Type in what you're building, what done looks like and what must not change. The four prompts fill themselves in. Start with the Primer so the AI can interview you, then copy the rest into your repo's prompt files.
 
 <PromptKit />
 
