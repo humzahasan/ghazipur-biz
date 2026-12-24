@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { ScrollProgress } from "@/components/magicui/ScrollProgress";
 import { site } from "@/content/site";
 import { formatDate, getPost, getPostSlugs } from "@/lib/posts";
 import { personId } from "@/lib/schema";
@@ -39,6 +40,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className="container">
+      <ScrollProgress />
       <JsonLd
         data={{
           "@context": "https://schema.org",
