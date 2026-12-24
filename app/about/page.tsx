@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
+import { BorderBeam } from "@/components/magicui/BorderBeam";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
 import { site, timeline } from "@/content/site";
 import { personSchema } from "@/lib/schema";
 
@@ -56,6 +58,7 @@ export default function AboutPage() {
         <div>
           <div className="portrait" style={{ marginBottom: "var(--space-12)" }}>
             <Image src={site.image.src} alt={site.name} width={site.image.width} height={site.image.height} sizes="320px" />
+            <BorderBeam />
           </div>
           <h2 className="eyebrow">Timeline</h2>
           <ol className="timeline">
@@ -71,6 +74,7 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
+      <ScrollMotion />
     </>
   );
 }

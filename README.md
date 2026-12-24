@@ -26,6 +26,9 @@ app/                 routes: /, /about, /writing, /writing/[slug]
   robots.ts          robots.txt
   opengraph-image.tsx  branded 1200x630 preview, also used for Twitter
 components/          Header, Footer, ThemeToggle, CommandPalette (Cmd/Ctrl+K), JsonLd
+  hero/              the 3D hero: HeroStage (portrait and fallback), scene (Three.js), tiles (layout and artwork)
+  motion/            MotionProvider, ScrollMotion (GSAP scroll work)
+  magicui/           Magic UI components, ported to this site's CSS
 content/site.ts      every personal detail: links, stats, case studies, projects, timeline
 content/posts/*.mdx  blog posts
 lib/schema.ts        JSON-LD Person and WebSite schema
@@ -37,6 +40,17 @@ lib/schema.ts        JSON-LD Person and WebSite schema
 - Type: Geist Sans for body, Geist Mono for labels, stats and eyebrows. Self-hosted, no font requests to Google.
 - Spacing: 4px scale (`--space-1` to `--space-24`), 1080px max width.
 - Dark by default. The toggle saves to localStorage and a tiny inline script applies it before paint.
+
+## Motion
+
+Each library has one job:
+
+- **Three.js** draws the hero: one page made of seven tiles that deploy on their own. The portrait in the HTML becomes the first tile, so replacing `public/humza-hasan.jpg` updates the scene too.
+- **GSAP** runs the scene's timelines and everything tied to scroll. Add `<ScrollMotion />` to a page, then mark section headings with `data-reveal-head` and cards or rows with `data-reveal`.
+- **Motion** handles interaction: the nav pill and the Magic UI pieces. Use `m` from `motion/react-m`, not `motion`, so the engine stays out of the first load.
+- **Magic UI** supplies the card spotlight, border beam, reading progress and theme switch. The site has no Tailwind, so they are ported to plain CSS in `app/motion.css`. Copy new ones in the same way.
+
+Load Three.js and GSAP with `import()` only. Neither is downloaded for visitors who prefer reduced motion, and the portrait stays if WebGL or JavaScript is missing.
 
 ## Before launch: swap the placeholders
 

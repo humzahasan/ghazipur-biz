@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
 import { site } from "@/content/site";
 import { formatDate, getAllPosts } from "@/lib/posts";
 
@@ -32,7 +33,7 @@ export default async function WritingPage() {
       <section className="container">
         <ul className="post-list">
           {posts.map((post) => (
-            <li key={post.slug}>
+            <li key={post.slug} data-reveal>
               <Link href={`/writing/${post.slug}`}>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 <div>
@@ -45,6 +46,7 @@ export default async function WritingPage() {
           ))}
         </ul>
       </section>
+      <ScrollMotion />
     </>
   );
 }

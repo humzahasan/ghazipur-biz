@@ -1,6 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
+import { HeroStage } from "@/components/hero/HeroStage";
 import { JsonLd } from "@/components/JsonLd";
+import { MagicCard } from "@/components/magicui/MagicCard";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
 import { caseStudies, sideProjects, site, stats } from "@/content/site";
 import { formatDate, getAllPosts } from "@/lib/posts";
 import { personSchema, projectsSchema, websiteSchema } from "@/lib/schema";
@@ -22,7 +24,7 @@ export default async function Home() {
         <div className="hero-grid">
           <div>
             <h1 id="hero-title" className="reveal">
-              Hi, I&apos;m {site.name}.
+              Hi, I&apos;m <span className="hero-name">{site.name}.</span>
             </h1>
             <p className="lede reveal reveal-2">
               <strong>{site.positioning}</strong> {site.jobTitle} at {site.employer.name}, based in {site.location}.
@@ -33,16 +35,7 @@ export default async function Home() {
               </a>
             </div>
           </div>
-          <div className="portrait reveal reveal-2">
-            <Image
-              src={site.image.src}
-              alt={site.name}
-              width={site.image.width}
-              height={site.image.height}
-              sizes="(min-width: 800px) 320px, 90vw"
-              priority
-            />
-          </div>
+          <HeroStage />
         </div>
       </section>
 
@@ -58,14 +51,14 @@ export default async function Home() {
       </section>
 
       <section id="work" className="section container" aria-labelledby="work-title">
-        <div className="section-head">
+        <div className="section-head" data-reveal-head>
           <p className="eyebrow">Selected work</p>
           <h2 id="work-title">Things I&apos;ve shipped</h2>
           <p>From an early-stage startup to banks and telecoms with millions of users.</p>
         </div>
         <div className="grid-2">
           {caseStudies.map((study) => (
-            <article className="card case" key={study.title}>
+            <MagicCard className="case" key={study.title}>
               <p className="card-org">{study.org}</p>
               <h3>{study.title}</h3>
               <dl>
@@ -87,20 +80,20 @@ export default async function Home() {
                   <li key={tag}>{tag}</li>
                 ))}
               </ul>
-            </article>
+            </MagicCard>
           ))}
         </div>
       </section>
 
       <section id="projects" className="section container" aria-labelledby="projects-title">
-        <div className="section-head">
+        <div className="section-head" data-reveal-head>
           <p className="eyebrow">Side projects</p>
           <h2 id="projects-title">Built after hours</h2>
           <p>Small bets, built in public.</p>
         </div>
         <div className="grid-2">
           {sideProjects.map((project) => (
-            <article className="card" key={project.name}>
+            <MagicCard key={project.name}>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
               {project.url && (
@@ -113,13 +106,13 @@ export default async function Home() {
                   Source on GitHub ↗
                 </a>
               )}
-            </article>
+            </MagicCard>
           ))}
         </div>
       </section>
 
       <section className="section container" aria-labelledby="writing-title">
-        <div className="section-head">
+        <div className="section-head" data-reveal-head>
           <p className="eyebrow">Writing</p>
           <h2 id="writing-title">Notes from the frontend</h2>
           <p>
@@ -128,7 +121,7 @@ export default async function Home() {
         </div>
         <ul className="post-list">
           {posts.map((post) => (
-            <li key={post.slug}>
+            <li key={post.slug} data-reveal>
               <Link href={`/writing/${post.slug}`}>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 <div>
@@ -141,6 +134,7 @@ export default async function Home() {
         </ul>
       </section>
 
+      <ScrollMotion />
     </>
   );
 }

@@ -1,0 +1,213 @@
+/* Motion layer: the Three.js hero, Motion and Magic UI pieces, and hooks for the GSAP scroll work.
+   Tokens come from globals.css, which also switches CSS animation off for reduced motion. */
+
+/* The hero canvas is wider than its column. Clip it at the screen edge, or phones zoom out to fit it. */
+main {
+  overflow-x: clip;
+}
+
+/* Hero stage */
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    gap: var(--space-8);
+  }
+}
+
+.hero-name {
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  max-height: 460px;
+}
+
+.stage .portrait {
+  width: min(320px, 78%);
+}
+
+.stage.is-live .portrait {
+  opacity: 0;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: -16% -14%;
+  width: 128%;
+  height: 132%;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.stage:not(.is-live) .stage-canvas {
+  pointer-events: none;
+}
+
+.stage-caption {
+  position: absolute;
+  inset: auto 0 -4px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: 14px;
+  color: var(--muted);
+  pointer-events: none;
+  animation: fade 0.6s ease-out 1.6s both;
+}
+
+@media (max-width: 480px) {
+  .stage-caption {
+    font-size: 13px;
+  }
+}
+
+.stage-caption[hidden] {
+  display: none;
+}
+
+.stage-caption button {
+  pointer-events: auto;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Nav pill (Motion) */
+
+.nav a {
+  position: relative;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+.nav a > span:last-child {
+  position: relative;
+}
+
+.nav-pill {
+  position: absolute;
+  inset: -4px -8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+/* Magic card */
+
+.magic-card {
+  position: relative;
+  isolation: isolate;
+  transition: none;
+}
+
+.magic-card,
+.magic-card:hover {
+  border-color: transparent;
+}
+
+.magic-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.magic-card:hover .magic-card-glow {
+  opacity: 1;
+}
+
+.card-link + .card-link {
+  margin-left: var(--space-4);
+}
+
+/* Border beam */
+
+.border-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+}
+
+.border-beam-light {
+  position: absolute;
+  aspect-ratio: 1;
+  background: linear-gradient(to left, var(--accent), var(--accent), transparent);
+}
+
+/* Reading progress, on the header's bottom border */
+
+.scroll-progress {
+  position: fixed;
+  inset: 63px 0 auto;
+  z-index: 41;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* Timeline: GSAP drives --drawn and .is-lit */
+
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleY(var(--drawn, 0));
+  transform-origin: top;
+}
+
+.timeline li::before {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline li.is-lit::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Theme switch: the new theme opens as a circle over the old one */
+
+:root[data-theme-vt]::view-transition-group(root) {
+  animation-duration: var(--theme-vt-duration);
+}
+
+:root[data-theme-vt]::view-transition-old(root),
+:root[data-theme-vt]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-vt]::view-transition-new(root) {
+  clip-path: var(--theme-vt-from);
+}

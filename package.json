@@ -14,15 +14,19 @@
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.4.6",
     "geist": "^1.8.2",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/mdx": "^2.0.14",
     "@types/node": "^22",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
     "typescript": "^5.9"
   }
 }

@@ -41,7 +41,7 @@ export function CommandPalette() {
     return [
       { id: "home", label: "Home", hint: "page", run: go("/") },
       ...nav.map((item) => ({ id: item.href, label: item.label, hint: "page", run: go(item.href) })),
-      { id: "theme", label: "Toggle theme", hint: "action", run: toggleTheme },
+      { id: "theme", label: "Toggle theme", hint: "action", run: () => toggleTheme() },
       {
         id: "email",
         label: "Copy email address",
