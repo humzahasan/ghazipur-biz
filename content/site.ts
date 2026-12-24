@@ -102,14 +102,6 @@ export const sideProjects = [
     category: "FinanceApplication",
   },
   {
-    name: "Jewellery catalogue generator",
-    description:
-      "Upload a jewellery CAD file and get catalogue images in yellow, rose and white gold, plus 22K, 18K and 14K gold weight, in about two minutes.",
-    url: "",
-    source: "",
-    category: "BusinessApplication",
-  },
-  {
     name: "Under the hood",
     description:
       "An Instagram series that explains how apps like Swiggy and Blinkit actually work, one diagram at a time.",

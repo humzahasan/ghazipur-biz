@@ -47,8 +47,8 @@ export default function AboutPage() {
           </p>
           <p>
             Outside work I build side projects like <a href="https://querystack.in/">QueryStack</a>,{" "}
-            <a href="https://cloudkitchen.humzahasan.in/">Cloud Kitchen</a>,{" "}
-            <a href="https://readmegenie.netlify.app/">ReadmeGenie</a> and a jewellery catalogue generator, write on <a href={site.socials.devto}>Dev.to</a> and <a href={site.socials.medium}>Medium</a>,
+            <a href="https://cloudkitchen.humzahasan.in/">Cloud Kitchen</a> and{" "}
+            <a href="https://readmegenie.netlify.app/">ReadmeGenie</a>, write on <a href={site.socials.devto}>Dev.to</a> and <a href={site.socials.medium}>Medium</a>,
             and explain how apps like Swiggy and Blinkit work under the hood. I live in {site.location}.
           </p>
         </div>
